@@ -1,0 +1,62 @@
+============================================================
+  MOVIE RECOMMENDER — QUICK START GUIDE
+  Charchit Jain | B.Tech AI & DS | Poornima University
+============================================================
+
+STEP 1 — Install Python dependencies
+-------------------------------------
+  pip install -r requirements.txt
+
+
+STEP 2 — Download Dataset (FREE from Kaggle)
+---------------------------------------------
+  URL: https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata
+
+  Download both files and place them in a folder called "data":
+    data/tmdb_5000_movies.csv
+    data/tmdb_5000_credits.csv
+
+
+STEP 3 — Add your FREE TMDB API Key
+--------------------------------------
+  1. Go to https://www.themoviedb.org/ and create a free account
+  2. Settings → API → Generate API Key (v3 auth)
+  3. Open app.py and replace line:
+       TMDB_API_KEY = "YOUR_TMDB_API_KEY"
+     with your actual key.
+
+
+STEP 4 — Run Preprocessing (ONE TIME ONLY)
+-------------------------------------------
+  python preprocess.py
+
+  This generates:
+    artifacts/movies.pkl
+    artifacts/similarity.pkl
+
+
+STEP 5 — Launch the App
+-------------------------
+  streamlit run app.py
+
+  Then open browser at: http://localhost:8501
+
+
+============================================================
+  TROUBLESHOOTING
+============================================================
+
+  "artifacts/movies.pkl not found"
+    → You forgot Step 4. Run: python preprocess.py
+
+  "No module named streamlit"
+    → Run: pip install -r requirements.txt
+
+  Posters not loading
+    → Check your TMDB API key in app.py (Step 3)
+
+  Slow on first run
+    → Cosine similarity on 4800 movies takes ~30 seconds once.
+      After that, artifacts are cached and it's instant.
+
+============================================================
